@@ -1048,3 +1048,26 @@ html.dk-lock,body.dk-lock{overflow:hidden}
 
 /* шапка страницы: не наследует абсолютное позиционирование шапки попапа */
 .dk-app .dk-top{position:relative;top:auto;left:auto;right:auto;height:auto}
+
+/* ===== v8: кнопки TG / RU / CV — простой жирный текст, золотое свечение при наведении ===== */
+.dk-app .dk-tools{gap:20px;margin-top:18px;perspective:none}
+.dk-app .dk-mini,
+.dk-app .dk-cv,
+.dk-app .dk-langb{
+  width:auto;height:auto;padding:0;margin:0;border:0;border-radius:0;
+  background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  transform:none;overflow:visible;
+  font-family:"Inter",sans-serif;font-size:14px;font-weight:700;letter-spacing:.06em;line-height:1;
+  color:#9C9CA6;
+  transition:color .25s ease, filter .25s ease;
+}
+.dk-app .dk-cv::before,.dk-app .dk-cv::after{display:none}
+.dk-app .dk-cv b{font-weight:700;text-shadow:none;position:static}
+.dk-app #dk-tg svg{display:none}
+.dk-app #dk-tg::after{content:"TG"}
+.dk-app .dk-mini:hover,
+.dk-app .dk-cv:hover,
+.dk-app .dk-langb:hover{
+  color:#FFD9A0;
+  filter:drop-shadow(0 0 6px rgba(255,206,154,.55)) drop-shadow(0 0 14px rgba(255,176,104,.35));
+}

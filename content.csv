@@ -144,23 +144,20 @@ case.tetris.s2.text,,
 case.tetris.link,,
 cv.studio,Serg Ivanov,
 cv.meta,Curriculum Vitae · 2026,
-cv.title,Game Designer · UX/UI Lead,
-cv.lead,"5 лет в геймдеве. Игровые баланс и экономика, AI-продукты, дизайн-системы, coop",
+cv.doc,files/cv-SergIvanov-ru.md,
+cv.doc_en,files/cv-SergIvanov-ru.md,
+cv.title,,
+cv.lead,"",
 cv.frame,,
 cv.link,,
-cv.s1,123
-cv.s2,qwe
+cv.s1,
+cv.s2,
 
-cv.s1.h,Опыт работы
-cv.s1.text,"**Muses Game** (2025) — Game Designer. Разработка кор-механик, юнит-экономики, онбординга.
-**BattleVerse.io** (2021—2022) — Game Designer. Спроектировал боевую систему, мета-гейм и баланс. Проект занял 3 место на Binance GameFi Hackathon и привлек $162K+.
-**Fotostrana** (2019) — Junior Game Designer. Разработка кор- и мета-геймплея для 'Parking Escape' и 'Собери линии'."
+cv.s1.h,
+cv.s1.text,""
 ,,
-cv.s2.h,Ключевые навыки
-cv.s2.text,"**Game Design:** Core Loop, Meta Game, FTUE, Difficulty Curve.
-**Economy:** Unit Economics, Balancing, LTV/ARPU/ROI.
-**UX/UI:** UX-Audit, Mockups, User Flow.
-**Tools:** Miro, Figma, Google Sheets, Unity (basic)."
+cv.s2.h,
+cv.s2.text,""
 
-cv.s3.h,Образование и языки
-cv.s3.text,"Образование: Среднее. Языки: Русский (родной), Английский (A2, технический)."
+cv.s3.h,
+cv.s3.text,""

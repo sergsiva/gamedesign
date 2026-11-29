@@ -36,7 +36,7 @@ Build a playable hybrid of a clicker, visual novel, and economic simulator. It w
 *I gave the Muse a gift, she gave a boost, and at the end of the boost, she offered her intimate photo as an additional reward. I decided there would be high conversion here and tested the offer to buy a premium subscription, as Muses regularly show their photos. The result was successful.*
 ::space 32
 
-- *Meta-game:* Laid the foundation for premium subscription, seasonal events, Marketplace, and NFT assets.
+- **Meta-game:** Laid the foundation for premium subscription, seasonal events, Marketplace, and NFT assets.
 ![](img8.png)
 *Premium subscription, story events, competitive leaderboard, and in-game Marketplace with NFT assets.*
 ::space 32

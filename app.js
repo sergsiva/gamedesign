@@ -112,21 +112,7 @@ function mdToHtml(lines, base){
     flushList();
     const h3 = line.match(/^###\s+(.*)$/);
     if (h3){ flushPara(); out.push('<h4>' + inlineMd(h3[1]) + '</h4>'); return; }
-    // строка целиком состоит из картинок (одна или несколько через пробел)
-    const imgs = line.match(/!\[[^\]]*\]\([^)\s]+\)/g);
-    if (imgs && line.replace(/!\[[^\]]*\]\([^)\s]+\)/g, '').trim() === ''){
-      flushPara();
-      if (imgs.length === 1){
-        out.push(inlineMd(imgs[0]));           // одна — как раньше
-      } else {
-        out.push('<div class="dk-fig-row" style="--cols:' + imgs.length + '">'
-          + imgs.map(x => inlineMd(x)).join('') + '</div>');
-      }
-      return;
-    }
-    const sp = line.match(/^::space(?:\s+(\d+))?$/);
-    if (sp){ flushPara(); flushList(); out.push('<div class="dk-gap" style="height:' + (sp[1] || 40) + 'px"></div>'); return; }
-
+    if (/^!\[[^\]]*\]\([^)]+\)$/.test(line)){ flushPara(); out.push(inlineMd(line)); return; }
     para.push(line);
   });
   flushPara(); flushList();
@@ -167,6 +153,15 @@ async function readDoc(name){
     console.warn('Не прочитан файл текста:', name, e);
     return null;
   }
+}
+
+function combineDocs(ru, en){
+  const n = Math.max(ru.sections.length, en ? en.sections.length : 0);
+  return Array.from({ length: n }, (_, i) => {
+    const a = ru.sections[i] || { h: '', html: '' };
+    const b = (en && en.sections[i]) || { h: '', html: '' };
+    return { h: { ru: a.h, en: b.h }, text: { ru: a.html, en: b.html }, shot: '', side: false, html: true };
+  });
 }
 
 async function loadContent(){
@@ -239,23 +234,25 @@ async function loadContent(){
     if (!c.lead && ru.lead) c.lead = { ru: ru.lead, en: en ? en.lead : '' };
   }));
 
+  const cvRu = await readDoc(raw('cv.doc'));
+  const cvEn = await readDoc(raw('cv.doc_en'));
   const CV = {
     id: 'cv',
     studio: txt('cv.studio'),
     meta:   txt('cv.meta'),
     title:  txt('cv.title'),
-    stats:  stats('cv.'),
     lead:   txt('cv.lead'),
-    frame:  raw('cv.frame'),
-    sections: sections('cv.'),
-    link:   raw('cv.link')
+    pdf:    raw('cv.pdf'),
+    sections: cvRu ? combineDocs(cvRu, cvEn) : sections('cv.'),
+    link:   ''
   };
 
   const UI = {};
   ['role','shot','open','close','card','cv','prev','next','zoom'].forEach(k => { UI[k] = txt('ui.' + k); });
 
   const SITE = { name: txt('site.name'), tg: raw('site.tg'), back: raw('site.back'),
-                 title: txt('site.title'), description: txt('site.description') };
+                 title: txt('site.title'), description: txt('site.description'),
+                 intro: txt('site.intro'), photo: raw('site.photo') };
 
   return { UI, SITE, CASES, CV };
 }
@@ -694,44 +691,50 @@ function cardOf(sec){
   </section>`;
 }
 
+function cvHeadHtml(d){
+  const pdf = d.pdf ? `<a class="dk-pdf" href="${d.pdf}" target="_blank" rel="noopener">PDF</a>` : '';
+  return `
+    <div class="dk-top">
+      <div class="dk-brand"><span class="dk-co">${t(d.studio)}</span></div>
+      <div class="dk-nav dk-nav-cv">${pdf}<button class="dk-x" type="button" data-close aria-label="${escHtml(t(UI.close))}">${ICON_X}</button></div>
+    </div>
+    <div class="dk-info">
+      <h2 class="dk-title" id="dk-title">${t(d.title)}</h2>
+      ${d.meta ? `<div class="dk-tags">${t(d.meta)}</div>` : ''}
+    </div>`;
+}
+
 function render(d, empties){
   const head = document.getElementById('dk-head');
   const mnav = document.getElementById('dk-mnav');
-  const isCase = d.id !== 'cv';
-  modal.classList.toggle('is-case', isCase);
+  const isCV = d.id === 'cv';
+  modal.classList.add('is-case');
+  modal.classList.toggle('is-cv', isCV);
   modal.style.setProperty('--p', '0');
 
-  if (isCase){
-    head.innerHTML = headHtml(d);
-    head.dataset.id = d.id;
+  head.innerHTML = isCV ? cvHeadHtml(d) : headHtml(d);
+  head.dataset.id = d.id;
+  if (isCV){
+    head.style.setProperty('--cbg', 'linear-gradient(160deg,#2b1645,#140a22)');
+  } else {
     head.style.setProperty('--cbg', d.color || '#190b2e');
     if (!d.color && d.hero && !VIDEO_RE.test(d.hero) && !embedUrl(d.hero)){
       edgeColor(d.hero).then(c => { if (c && head.dataset.id === d.id) head.style.setProperty('--cbg', c); });
     }
-    const lead = d.lead ? `<section class="dk-card"><p class="dk-lead">${escHtml(t(d.lead))}</p></section>` : '';
-    const secs = (d.sections || []).map(cardOf).join('');
-    const link = d.link ? `<a class="dk-link" href="${d.link}" target="_blank" rel="noopener">${t(UI.open)} →</a>` : '';
-    inner.innerHTML = `<div class="dk-cards">${lead}${secs}${link}</div>`;
+  }
+
+  const lead = d.lead ? `<section class="dk-card"><p class="dk-lead">${escHtml(t(d.lead))}</p></section>` : '';
+  const secs = (d.sections || []).map(cardOf).join('');
+  const link = (!isCV && d.link) ? `<a class="dk-link" href="${d.link}" target="_blank" rel="noopener">${t(UI.open)} →</a>` : '';
+  inner.innerHTML = `<div class="dk-cards">${lead}${secs}${link}</div>`;
+
+  if (isCV){
+    mnav.innerHTML = '';
+  } else {
     const [L, R] = navParts(d, true);
     mnav.innerHTML = L + `<button class="dk-mx" type="button" data-close aria-label="${escHtml(t(UI.close))}">${ICON_X}</button>` + R;
-  } else {
-    head.innerHTML = '';
-    mnav.innerHTML = '';
-    const secs = (d.sections || []).map(b => sectionHtml(b, empties)).join('');
-    inner.innerHTML = `
-      ${d.studio ? `<div class="dk-studio">${t(d.studio)}</div>` : ''}
-      ${d.meta   ? `<div class="dk-meta">${t(d.meta)}</div>` : ''}
-      ${d.title  ? `<h2 class="dk-title" id="dk-title">${t(d.title)}</h2>` : ''}
-      ${d.stats && d.stats.length ? `<div class="dk-stats">${
-        d.stats.map(x => `<div class="dk-stat"><b>${t(x[0])}</b><span>${t(x[1])}</span></div>`).join('')}</div>` : ''}
-      ${d.lead   ? `<p class="dk-lead">${t(d.lead)}</p>` : ''}
-      ${d.frame  ? `<div class="dk-shots"><iframe class="dk-frame" src="${d.frame}" title="CV"></iframe></div>` : secs}
-      <div class="dk-foot">
-        ${d.link ? `<a class="dk-link" href="${d.link}" target="_blank" rel="noopener">${t(UI.open)}</a>` : '<span></span>'}
-      </div>`;
   }
-  inner.querySelectorAll('.dk-shot.is-zoom img, .dk-card-img, .dk-fig img, .dk-media img').forEach(img =>
-  img.addEventListener('click', () => zoomOpen(img.src)));
+  inner.querySelectorAll('.dk-card-img').forEach(img => img.addEventListener('click', () => zoomOpen(img.src)));
   measureFull();
   onScroll();
 }
@@ -1183,6 +1186,24 @@ addEventListener('keydown', e => {
   modal.addEventListener('touchend', () => { y0 = null; });
 })();
 
+/* ---------- фото: переливается и слегка поворачивается за курсором ---------- */
+(function initPhoto(){
+  const wrap = document.getElementById('dk-photo');
+  const img = document.getElementById('dk-photo-img');
+  if (!SITE.photo) return;
+  img.onload = () => { wrap.hidden = false; window.dispatchEvent(new Event('resize')); };
+  img.src = SITE.photo;
+  wrap.addEventListener('pointermove', e => {
+    const r = wrap.getBoundingClientRect();
+    wrap.style.setProperty('--mx', ((e.clientX - r.left) / r.width).toFixed(3));
+    wrap.style.setProperty('--my', ((e.clientY - r.top) / r.height).toFixed(3));
+  });
+  wrap.addEventListener('pointerleave', () => {
+    wrap.style.setProperty('--mx', '.5');
+    wrap.style.setProperty('--my', '.5');
+  });
+})();
+
 /* ---------- переключатель языка ---------- */
 (function(){
   const btn  = document.getElementById('dk-lang');
@@ -1200,6 +1221,8 @@ addEventListener('keydown', e => {
     slots.forEach((s, i) => s.querySelector('.dk-hit')
       .setAttribute('aria-label', t(UI.card) + ': ' + t(CASES[i].studio)));
     if (open$ >= 0) render(open$ === 99 ? CV : CASES[open$], open$ !== 99);
+    const introEl = document.getElementById('dk-intro');
+    if (introEl) introEl.textContent = t(SITE.intro);
     const setMeta = (sel, v) => { const m = document.querySelector(sel); if (m && v) m.setAttribute('content', v); };
     if (t(SITE.title)) document.title = t(SITE.title);
     setMeta('meta[name="description"]', t(SITE.description));

@@ -11,6 +11,8 @@ ui.zoom,Close image,Close image
 site.name,Serg Ivanov,Serg Ivanov
 site.tg,https://t.me/sergdsgn,https://t.me/sergdsgn
 site.back,,
+site.photo,"photo.jpg",
+site.intro,"Game Designer с 4+ годами опыта в Social Casual, Hyper-Casual и Web3. Специализируюсь на Core Loop, балансе (LTV, ROI) и мета-гейме. Закрыл 10+ игровых циклов от идеи до релиза. Привлек $162K+ инвестиций.","Game Designer with 4+ years of experience in Social Casual, Hyper-Casual and Web3. I specialize in core loops, balance (LTV, ROI) and meta-game design. Shipped 10+ game cycles from idea to release. Raised $162K+ in investment."
 site.title,Serg Ivanov · Game Designer,Serg Ivanov · Game Designer
 site.description,"Game Designer / Product Manager с 4+ годами опыта. Проектирую кор-механики, баланс и юнит-экономику. Умею связывать геймплей с бизнес-метриками. Работал над запуском Web3 и Social Casual проектов. Ориентируюсь на создание понятного и увлекательного опыта для игроков","Game Designer / Product Manager with 4+ years of experience. I design core mechanics, balance, and unit economics. I know how to connect gameplay with business metrics. Worked on launching Web3 and Social Casual projects. Focused on creating clear and engaging player experiences."
 case.muses.cover,files/muses/musesgames-cover.jpg,
@@ -144,8 +146,9 @@ case.tetris.s2.text,,
 case.tetris.link,,
 cv.studio,Serg Ivanov,
 cv.meta,Curriculum Vitae · 2026,
-cv.doc,files/cv-SergIvanov-ru.md,
+cv.doc,cv-SergIvanov-ru.md,
 cv.doc_en,,
+cv.pdf,"cv-SergIvanov-ru.pdf",
 cv.title,Game Designer / Product Manager,
 cv.lead,"Game Designer с 4+ годами опыта в Social Casual, Hyper-Casual и Web3. Специализируюсь на Core Loop, балансе (LTV, ROI) и мета-гейме. Закрыл 10+ игровых циклов от идеи до релиза. Привлек $162K+ инвестиций.",
 cv.frame,,

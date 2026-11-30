@@ -9,9 +9,9 @@ Game Designer with 4+ years of experience in Social Casual, Hyper-Casual, and We
 
 ## Experience
 
-**Game Designer** | **Muses Game** (Web3 AI Social Sim)
+**Muses Game** (Web3 AI Social Sim)
 ::space 2 
-*January 2025 — December 2025*
+*September 2024 — December 2025*
 ::space 16
 - Designed and launched the core loop, connecting taps, gifts, and communication with AI Muses into a single cycle. Implemented an MVP with 14 Muses and an economic base.
 - Calculated unit economics and $Muse tokenomics, achieving target metrics of LTV $4.5+ and ROI ~180% in 6 months. Laid a 2-year content absorption horizon.
@@ -19,7 +19,22 @@ Game Designer with 4+ years of experience in Social Casual, Hyper-Casual, and We
 - Developed the AI Muse dialogue system with reaction adaptation to player status, which increased event engagement by 65.4% (non-follower engagement).
 - Successfully defended the project before investors, attracted a strategic investor, and secured development funding.
 
-**Game Designer** | **BattleVerse.io** (Web3 PvP/PvE)
+**Katka Games** (Hyper-Casual)
+::space 2 
+*March 2023 — June 2023*
+::space 16
+- Tested 10 hypotheses of core mechanics, 2 of which passed according to CPI/D1 metrics.
+- Worked in collaboration with CrazyLabs on optimizing the game loop.
+
+**Antifreeze Games** | System Game Designer
+::space 2 
+*December 2022 — March 2023*
+::space 16
+- Conducted a UX audit and reworked the mechanics of 4 asymmetric roles for a PC project (Bridge Team Work).
+- Lowered the entry barrier by moving key tools to the main widgets (target Time-to-learn ↓ 30%, Entry barrier ↓ 25%).
+- Formulated hypotheses on metric impact (NPS, Retention, CSAT) and methods for their verification (prototyping, A/B testing).
+
+**BattleVerse.io** (Web3 PvP/PvE)
 ::space 2 
 *September 2021 — December 2022*
 ::space 16
@@ -28,22 +43,7 @@ Game Designer with 4+ years of experience in Social Casual, Hyper-Casual, and We
 - Developed long-term meta-progression (Lands & Territories): designed the full production, crafting, and trading cycle, laying down draft balance.
 - Achievement: The project took 3rd place at Binance GameFi Hackathon, attracted investments, and gathered a 100K+ community.
 
-**Game Designer** | **Katka Games** (Hyper-Casual)
-::space 2 
-*March 2023 — June 2023*
-::space 16
-- Tested 10 hypotheses of core mechanics, 2 of which passed according to CPI/D1 metrics.
-- Worked in collaboration with CrazyLabs on optimizing the game loop.
-
-**Game Designer (System)** | **Antifreeze Games**
-::space 2 
-*December 2022 — March 2023*
-::space 16
-- Conducted a UX audit and reworked the mechanics of 4 asymmetric roles for a PC project (Bridge Team Work).
-- Lowered the entry barrier by moving key tools to the main widgets (target Time-to-learn ↓ 30%, Entry barrier ↓ 25%).
-- Formulated hypotheses on metric impact (NPS, Retention, CSAT) and methods for their verification (prototyping, A/B testing).
-
-**Junior Game Designer** | **Fotostrana**
+**Fotostrana** | Junior Game Designer
 ::space 2 
 *February 2019 — January 2020*
 ::space 16

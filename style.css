@@ -66,7 +66,7 @@ html.dk-lock,body.dk-lock{overflow:hidden}
 
 /* ---------- шапка ---------- */
 .dk-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.dk-name{font-size:17px;font-weight:500;line-height:1.35;color:var(--text);width: max-content}
+.dk-name{font-size:17px;font-weight:500;line-height:1.35;color:var(--text)}
 .dk-name span{color:var(--text-3);font-weight:400}
 .dk-app .dk-cv{
   position:relative;
@@ -1147,3 +1147,8 @@ html.dk-lock,body.dk-lock{overflow:hidden}
 
 /* CV: заголовок и мета-строка внизу шапки, как на десктопе (правило для блока с фото сюда не относится) */
 .dk-modal.is-cv .dk-info{top:auto;bottom:16px}
+
+/* v12: имя и язык в одну строку; ширина левой колонки хватает; PDF без фона при наведении */
+.dk-app .dk-top{width:320px}
+.dk-name{white-space:nowrap}
+.dk-pdf,.dk-pdf:hover{background:none;border:0}

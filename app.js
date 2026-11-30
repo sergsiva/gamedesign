@@ -277,11 +277,7 @@ async function loadContent(){
    Любое текстовое поле можно написать как { ru:'…', en:'…' }. Нет перевода —
    покажется русский, так что переводить можно постепенно.
    ============================================================================ */
-let LANG = 'ru';
-try {
-  const saved = localStorage.getItem('dk-lang');
-  LANG = saved || ((navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en');
-} catch (e) {}
+let LANG = 'en';   // всегда стартуем с английского; переключатель RU/EN работает как обычно
 
 const t = v => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[LANG] || v.ru || v.en || '') : (v || '');
 

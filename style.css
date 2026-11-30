@@ -66,7 +66,7 @@ html.dk-lock,body.dk-lock{overflow:hidden}
 
 /* ---------- шапка ---------- */
 .dk-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.dk-name{font-size:17px;font-weight:500;line-height:1.35;color:var(--text)}
+.dk-name{font-size:17px;font-weight:500;line-height:1.35;color:var(--text);width: max-content}
 .dk-name span{color:var(--text-3);font-weight:400}
 .dk-app .dk-cv{
   position:relative;

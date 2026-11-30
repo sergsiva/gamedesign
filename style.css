@@ -1144,3 +1144,6 @@ html.dk-lock,body.dk-lock{overflow:hidden}
 @media (max-width:820px){
   .dk-modal.is-case{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 }
+
+/* CV: заголовок и мета-строка внизу шапки, как на десктопе (правило для блока с фото сюда не относится) */
+.dk-modal.is-cv .dk-info{top:auto;bottom:16px}

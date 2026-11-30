@@ -695,7 +695,7 @@ function cardOf(sec){
 }
 
 function cvHeadHtml(d){
-  const pdf = d.pdf ? `<a class="dk-pdf" href="${d.pdf}" target="_blank" rel="noopener">PDF</a>` : '';
+  const pdf = d.pdf ? `<a class="dk-pdf" href="${d.pdf}" target="_blank" rel="noopener">Open PDF</a>` : '';
   return `
     <div class="dk-top">
       <div class="dk-brand"><span class="dk-co">${t(d.studio)}</span></div>

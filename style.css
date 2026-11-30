@@ -1107,3 +1107,12 @@ html.dk-lock,body.dk-lock{overflow:hidden}
 @media (max-width:1200px){
   .dk-app .dk-stage{display:grid;grid-template-columns:1fr;align-items:center;justify-items:center}
 }
+
+/* v10: полоска сверху непрозрачная, страница за ней не видна; мягкий край 10px остаётся.
+   Шапка получает тень вверх, граница выглядит намеренной. */
+.dk-modal.is-case::before{
+  background:#07060a;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.dk-modal.is-case .dk-head{box-shadow:0 -14px 22px -10px rgba(0,0,0,.75)}

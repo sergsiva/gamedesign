@@ -94,13 +94,15 @@ function mdToHtml(lines, base){
   const inlineMd = s => inlineMdRaw(s, base);
   const out = [];
   let para = [], list = null;
-  const flushPara = () => { if (para.length){ out.push('<p>' + inlineMd(para.join(' ')) + '</p>'); para = []; } };
+  const flushPara = () => { if (para.length){ out.push('<p>' + para.map(inlineMd).join('<br>') + '</p>'); para = []; } };
   const flushList = () => {
     if (list){ out.push('<' + list.tag + '>' + list.items.map(x => '<li>' + inlineMd(x) + '</li>').join('') + '</' + list.tag + '>'); list = null; }
   };
   lines.forEach(raw => {
     const line = raw.trim();
     if (!line){ flushPara(); flushList(); return; }
+    const sp = line.match(/^::space\s+(\d+)/);
+    if (sp){ flushPara(); flushList(); out.push('<div style="height:' + sp[1] + 'px"></div>'); return; }
     const ul = line.match(/^[-*]\s+(.*)$/), ol = line.match(/^\d+[.)]\s+(.*)$/);
     if (ul || ol){
       flushPara();
@@ -123,7 +125,7 @@ function splitMd(text, base){
   const lead = [], secs = [];
   let cur = null;
   text.replace(/\r/g, '').split('\n').forEach(line => {
-    if (/^::/.test(line)) return;          // служебные строки (::space) не выводим
+    if (/^::(?!space\s)/.test(line)) return;   // служебные строки не выводим; ::space передаём дальше
     if (/^##\s+/.test(line)){
       cur = { h: line.replace(/^##\s+/, '').trim(), lines: [] };
       secs.push(cur);

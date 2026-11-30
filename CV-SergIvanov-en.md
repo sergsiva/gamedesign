@@ -26,7 +26,7 @@ Game Designer with 4+ years of experience in Social Casual, Hyper-Casual, and We
 - Designed a turn-based combat core loop (Rock-Paper-Scissors) with an attribute system (Attack, Defense, Trick) and matchmaking based on ELO rating.
 - Closed meta-game imbalance: calculated the eXP curve and progression balance, linking the upgrade system with resource economics (QZQ, AP).
 - Developed long-term meta-progression (Lands & Territories): designed the full production, crafting, and trading cycle, laying down draft balance.
-- **Achievement:** The project took **3rd place at Binance GameFi Hackathon**, attracted investments, and gathered a 100K+ community.
+- Achievement: The project took 3rd place at Binance GameFi Hackathon, attracted investments, and gathered a 100K+ community.
 
 **Game Designer** | **Katka Games** (Hyper-Casual)
 ::space 2 

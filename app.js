@@ -123,6 +123,7 @@ function splitMd(text, base){
   const lead = [], secs = [];
   let cur = null;
   text.replace(/\r/g, '').split('\n').forEach(line => {
+    if (/^::/.test(line)) return;          // служебные строки (::space) не выводим
     if (/^##\s+/.test(line)){
       cur = { h: line.replace(/^##\s+/, '').trim(), lines: [] };
       secs.push(cur);

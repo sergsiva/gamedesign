@@ -1071,3 +1071,39 @@ html.dk-lock,body.dk-lock{overflow:hidden}
   color:#FFD9A0;
   filter:drop-shadow(0 0 6px rgba(255,206,154,.55)) drop-shadow(0 0 14px rgba(255,176,104,.35));
 }
+
+/* ===== v9 ===== */
+/* 1. колода по центру экрана; левая колонка висит слева поверх */
+.dk-app .dk-stage{display:block;position:relative}
+.dk-app .dk-top{position:absolute;left:0;top:0;width:260px;display:flex;flex-direction:column;align-items:flex-start}
+.dk-app .dk-deckwrap{display:grid;place-items:center;width:100%;grid-column:auto;margin-top:0}
+@media (max-width:1200px){
+  .dk-app .dk-stage{display:grid;grid-template-columns:1fr;row-gap:12px}
+  .dk-app .dk-top{position:relative;left:auto;top:auto;width:100%;padding:0 18px}
+  .dk-app .dk-deckwrap{margin-top:30px}
+}
+
+/* 2. кнопка PDF: без обводки, обычный жирный текст */
+.dk-pdf{
+  height:auto;padding:0;border:0;border-radius:0;background:none;
+  color:#d9d9d9;font-size:13px;font-weight:700;letter-spacing:.06em;
+  transition:color .25s ease, filter .25s ease;
+}
+.dk-pdf:hover{
+  color:#FFD9A0;
+  filter:drop-shadow(0 0 6px rgba(255,206,154,.55)) drop-shadow(0 0 14px rgba(255,176,104,.35));
+}
+
+/* 3. полоска сверху: матовое размытие с мягким краем вместо тёмной заливки */
+.dk-modal.is-case::before{
+  background:rgba(8,6,14,.72);
+  -webkit-backdrop-filter:blur(12px) saturate(1.1);
+  backdrop-filter:blur(12px) saturate(1.1);
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 10px),transparent 100%);
+  mask-image:linear-gradient(180deg,#000 calc(100% - 10px),transparent 100%);
+}
+.dk-app .dk-stage{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:70vh}
+.dk-app .dk-deckwrap{width:100%}
+@media (max-width:1200px){
+  .dk-app .dk-stage{display:grid;grid-template-columns:1fr;align-items:center;justify-items:center}
+}

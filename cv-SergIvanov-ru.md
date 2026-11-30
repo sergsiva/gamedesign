@@ -57,4 +57,5 @@ Game Designer с 4+ годами опыта в Social Casual, Hyper-Casual и We
 - **Game Design:** Core Loop Design, Meta Game, FTUE, Difficulty Curve, Game Economy.
 - **Balance & Metrics:** Unit Economics (LTV, ARPU, ROI), Retention Analysis, A/B Testing, Playtest Synthesis.
 - **Telemetry & Tools:** Google Sheets (Advanced), Figma, Miro, Jira, Confluence, Unity (basic), UE5 (basic).
+- **AI tools:** ChatGPT, Claude, Midjourney — prompt design for game content, dialogue and concept generation.
 - **Soft Skills:** Cross-functional Collaboration, Task Management, Mentoring, GDD Authoring.
